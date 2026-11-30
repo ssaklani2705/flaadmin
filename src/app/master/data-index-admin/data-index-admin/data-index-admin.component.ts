@@ -411,98 +411,98 @@ export class DataIndexAdminComponent
       )
       .subscribe({
         next: async (response) => {
-          try {
-            const rows = (response.data as FraudData[]).map((d, i) => ({
-              'Sr No': i + 1,
-              Bank: d.bankName ?? '',
-              'Code of the entity': d.entityCode,
-              'State (Branch Located)': d.state,
-              'Category of Branch': d.branchCategory,
-              'Status of Perpetrator/s': d.perpetratorStatus,
-              'Type of account where the fraud was perpetrated':
-                this.resolveOther(d.accountType, d.accountTypeOther),
-              'Industry/Sector of the Account where fraud was perpetrated': '',
-              'Whether fraud has occurred in a borrowal account': '',
-              'Whether the bank is part of the Consortium, Multiple Banking Arrangement (MBA), Sole banking':
-                '',
-              'Area of operation where the fraud has occurred': '',
-              'Classification of Fraud': '',
-              'Type of fraud': '',
-              'Total amount involved (as actual)': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-              '': '',
-            }));
+          // try {
+          //   const rows = (response.data as FraudData[]).map((d, i) => ({
+          //     'Sr No': i + 1,
+          //     Bank: d.bankName ?? '',
+          //     'Code of the entity': d.entityCode,
+          //     'State (Branch Located)': d.state,
+          //     'Category of Branch': d.branchCategory,
+          //     'Status of Perpetrator/s': d.perpetratorStatus,
+          //     'Type of account where the fraud was perpetrated':
+          //       this.resolveOther(d.accountType, d.accountTypeOther),
+          //     'Industry/Sector of the Account where fraud was perpetrated': '',
+          //     'Whether fraud has occurred in a borrowal account': '',
+          //     'Whether the bank is part of the Consortium, Multiple Banking Arrangement (MBA), Sole banking':
+          //       '',
+          //     'Area of operation where the fraud has occurred': '',
+          //     'Classification of Fraud': '',
+          //     'Type of fraud': '',
+          //     'Total amount involved (as actual)': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //     '': '',
+          //   }));
 
-            // Load the library only when needed (keeps the main bundle small)
-            const XLSX = await import('xlsx');
+          //   // Load the library only when needed (keeps the main bundle small)
+          //   const XLSX = await import('xlsx');
 
-            const ws = XLSX.utils.json_to_sheet(rows);
+          //   const ws = XLSX.utils.json_to_sheet(rows);
 
-            // Column widths
-            ws['!cols'] = [
-              { wch: 7 },
-              { wch: 18 },
-              { wch: 12 },
-              { wch: 22 },
-              { wch: 16 },
-              { wch: 18 },
-              { wch: 35 },
-              { wch: 35 },
-              { wch: 35 },
-              { wch: 45 },
-              { wch: 16 },
-              { wch: 18 },
-              { wch: 18 },
-              { wch: 20 },
-              { wch: 20 },
-              { wch: 35 },
-              { wch: 18 },
-            ];
+          //   // Column widths
+          //   ws['!cols'] = [
+          //     { wch: 7 },
+          //     { wch: 18 },
+          //     { wch: 12 },
+          //     { wch: 22 },
+          //     { wch: 16 },
+          //     { wch: 18 },
+          //     { wch: 35 },
+          //     { wch: 35 },
+          //     { wch: 35 },
+          //     { wch: 45 },
+          //     { wch: 16 },
+          //     { wch: 18 },
+          //     { wch: 18 },
+          //     { wch: 20 },
+          //     { wch: 20 },
+          //     { wch: 35 },
+          //     { wch: 18 },
+          //   ];
 
-            // Indian digit grouping for the amount column (K)
-            const range = XLSX.utils.decode_range(ws['!ref']!);
-            for (let r = range.s.r + 1; r <= range.e.r; r++) {
-              const cell = ws[XLSX.utils.encode_cell({ r, c: 10 })];
-              if (cell && typeof cell.v === 'number')
-                cell.z =
-                  '[>=10000000]##\\,##\\,##\\,##0;[>=100000]##\\,##\\,##0;##,##0';
-            }
+          //   // Indian digit grouping for the amount column (K)
+          //   const range = XLSX.utils.decode_range(ws['!ref']!);
+          //   for (let r = range.s.r + 1; r <= range.e.r; r++) {
+          //     const cell = ws[XLSX.utils.encode_cell({ r, c: 10 })];
+          //     if (cell && typeof cell.v === 'number')
+          //       cell.z =
+          //         '[>=10000000]##\\,##\\,##\\,##0;[>=100000]##\\,##\\,##0;##,##0';
+          //   }
 
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, 'Fraud Data');
+          //   const wb = XLSX.utils.book_new();
+          //   XLSX.utils.book_append_sheet(wb, ws, 'Fraud Data');
 
-            const stamp = new Date().toISOString().slice(0, 10);
-            XLSX.writeFile(wb, `fraud-data-${stamp}.xlsx`);
-          } catch (e) {
-            console.error('Excel export failed:', e);
-            alert('Export failed. Please try again.');
-          } finally {
-            this.exporting = false;
-          }
+          //   const stamp = new Date().toISOString().slice(0, 10);
+          //   XLSX.writeFile(wb, `fraud-data-${stamp}.xlsx`);
+          // } catch (e) {
+          //   console.error('Excel export failed:', e);
+          //   alert('Export failed. Please try again.');
+          // } finally {
+          //   this.exporting = false;
+          // }
         },
         error: (err) => {
           console.error('Error fetching data for export:', err);
@@ -526,14 +526,14 @@ export class DataIndexAdminComponent
   }
 
   /** If the dropdown value is "Other", use the typed-in text instead */
-  private resolveOther(
-    main: string | null | undefined,
-    other: string | null | undefined,
-  ): string {
-    const value = (main ?? '').trim();
-    if (value.toLowerCase() == 'other') {
-      return (other ?? '').trim() || ''; // fall back to "Other" if nothing was typed
-    }
-    return value;
-  }
+  // private resolveOther(
+  //   main: string | null | undefined,
+  //   other: string | null | undefined,
+  // ): string {
+  //   const value = (main ?? '').trim();
+  //   if (value.toLowerCase() == 'other') {
+  //     return (other ?? '').trim() ; // fall back to "Other" if nothing was typed
+  //   }
+  //   return value;
+  // }
 }

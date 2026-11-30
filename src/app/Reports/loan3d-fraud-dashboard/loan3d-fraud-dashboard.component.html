@@ -1,0 +1,244 @@
+<div class="loan-fraud-page">
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-icon">
+        <mat-icon>gpp_bad</mat-icon>
+      </div>
+
+      <div class="header-text">
+        <h2>Data Analytics</h2>
+        <p>Monitor and analyze loan fraud patterns.</p>
+      </div>
+    </div>
+
+    <div class="header-tag">
+      <mat-icon>trending_up</mat-icon>
+      <span>Fraud Monitoring</span>
+    </div>
+  </div>
+
+  <!-- OVERALL INDIA ANALYSIS -->
+  <section class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <h3>Category of Branch-wise Loan Fraud Analysis</h3>
+      </div>
+    </div>
+
+    <div
+      class="overall-chart-grid"
+      *ngIf="!isLoadingOverall && !overallError && overallData.length"
+    >
+      <!-- OVERALL BAR CHART / TABLE -->
+      <div class="chart-card">
+        <div class="chart-heading state-chart-heading">
+          <div>
+            <h4>Category of Branch Wise Comparison</h4>
+          </div>
+
+          <!-- VIEW TOGGLE -->
+          <div class="view-toggle">
+            <button
+              type="button"
+              [class.active]="!showOverallTable"
+              (click)="showOverallTable = false"
+              title="Bar Chart View"
+            >
+              <mat-icon>bar_chart</mat-icon>
+              <span>Chart</span>
+            </button>
+
+            <button
+              type="button"
+              [class.active]="showOverallTable"
+              (click)="showOverallTable = true"
+              title="Table View"
+            >
+              <mat-icon>table_view</mat-icon>
+              <span>Table</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BAR CHART VIEW -->
+        <div class="chart-container" *ngIf="!showOverallTable">
+          <highcharts-chart
+            [options]="overallBarChartOptions"
+            style="width: 100%; height: 350px; display: block"
+          >
+          </highcharts-chart>
+        </div>
+
+        <!-- TABLE VIEW -->
+        <div class="state-table-container" *ngIf="showOverallTable">
+          <div class="table-actions">
+            <button
+              type="button"
+              class="copy-table-btn"
+              [class.copied]="overallCopied"
+              (click)="copyOverallTable()"
+            >
+              <mat-icon>{{
+                overallCopied ? "check" : "content_copy"
+              }}</mat-icon>
+              <span>{{ overallCopied ? "Copied!" : "Copy Table" }}</span>
+            </button>
+          </div>
+          <table class="state-percentage-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th class="percentage-column">Percentage</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let item of overallTableData">
+                <td>{{ item.category }}</td>
+                <td class="percentage-column">
+                  {{ item.percentage | number: "1.2-2" }}%
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div
+            class="table-empty"
+            *ngIf="!isLoadingOverall && !overallError && !overallData.length"
+          >
+            No category-wise data available.
+          </div>
+        </div>
+      </div>
+
+      <!-- OVERALL PIE CHART -->
+      <div class="chart-card">
+        <div class="chart-heading">
+          <h4>Category of Branch Wise Distribution</h4>
+        </div>
+
+        <div class="chart-container pie-container">
+          <highcharts-chart
+            [options]="overallPieChartOptions"
+            style="width: 100%; height: 350px; display: block"
+          >
+          </highcharts-chart>
+        </div>
+      </div>
+    </div>
+
+    <div class="loading-message" *ngIf="isLoadingOverall">
+      Loading overall loan fraud data...
+    </div>
+
+    <div class="error-message" *ngIf="overallError">{{ overallError }}</div>
+  </section>
+
+  <!-- STATE-WISE ANALYSIS -->
+  <section class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <h3>State-wise Loan Fraud Analysis</h3>
+      </div>
+    </div>
+
+    <div
+      class="overall-chart-grid state-wise-chart-grid"
+      *ngIf="!isLoadingStates && !stateWiseError && stateWiseData.length"
+    >
+      <!-- STATE-WISE BAR CHART / TABLE -->
+      <div class="chart-card">
+        <div class="chart-heading state-chart-heading">
+          <div>
+            <h4>Percentage by State</h4>
+          </div>
+
+          <!-- VIEW TOGGLE -->
+          <div class="view-toggle">
+            <button
+              type="button"
+              [class.active]="!showStateTable"
+              (click)="showStateTable = false"
+              title="Bar Chart View"
+            >
+              <mat-icon>bar_chart</mat-icon>
+              <span>Chart</span>
+            </button>
+
+            <button
+              type="button"
+              [class.active]="showStateTable"
+              (click)="showStateTable = true"
+              title="Table View"
+            >
+              <mat-icon>table_view</mat-icon>
+              <span>Table</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BAR CHART VIEW -->
+        <div
+          class="chart-container state-bar-container"
+          *ngIf="!showStateTable"
+        >
+          <highcharts-chart
+            [options]="stateWiseBarChartOptions"
+            style="width: 100%; height: 350px; display: block"
+          >
+          </highcharts-chart>
+        </div>
+
+        <!-- TABLE VIEW -->
+        <div class="state-table-container" *ngIf="showStateTable">
+          <div class="table-actions">
+            <button
+              type="button"
+              class="copy-table-btn"
+              [class.copied]="stateCopied"
+              (click)="copyStateTable()"
+            >
+              <mat-icon>{{ stateCopied ? "check" : "content_copy" }}</mat-icon>
+              <span>{{ stateCopied ? "Copied!" : "Copy Table" }}</span>
+            </button>
+          </div>
+          <table class="state-percentage-table">
+            <thead>
+              <tr>
+                <th>State</th>
+                <th class="percentage-column">Percentage</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let item of stateWiseTableData">
+                <td>{{ item.state }}</td>
+                <td class="percentage-column">
+                  {{ item.percentage | number: "1.2-2" }}%
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="table-empty" *ngIf="!stateWiseTableData.length">
+            No state-wise data available.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="loading-message" *ngIf="isLoadingStates">
+      Loading state-wise loan fraud data...
+    </div>
+
+    <div class="error-message" *ngIf="stateWiseError">{{ stateWiseError }}</div>
+
+    <div
+      class="empty-message"
+      *ngIf="!isLoadingStates && !stateWiseError && !stateWiseData.length"
+    >
+      No state-wise data available.
+    </div>
+  </section>
+</div>

@@ -155,6 +155,11 @@ export class SidebarComponent implements OnInit, OnDestroy {
         children: [
           { moduleId: 7, label: 'Maillog Report', route: '/maillogreport' },
           { moduleId: 8, label: 'Access Report', route: '/accessreport' },
+            {
+            moduleId: 13,
+            label: 'Data Analytics',
+            route: '/loan3dfrauddashboard',
+          },
         ],
       },
     ];

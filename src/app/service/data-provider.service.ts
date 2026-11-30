@@ -14,6 +14,17 @@ export interface GroupDTO {
   name: string;
 }
 
+export interface BranchCategoryAmount {
+  catOfBranch: string;
+  totalAmount: number;
+}
+
+
+export interface StatewiseAmount {
+  state: string;
+  totalAmount: number;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -628,6 +639,19 @@ export class DataProviderService {
   associationCategory() {
     return this.http.get<any[]>(
       `${environment.apiBaseUrl}admin/association/list`,
+    );
+  }
+
+  getApprovedAmountByBranchCategory(): Observable<BranchCategoryAmount[]> {
+    return this.http.get<BranchCategoryAmount[]>(
+      `${environment.apiBaseUrl}admin/data/getApprovedAmountByBranchCategory`,
+    );
+  }
+
+
+  getApprovedAmountStatewise(): Observable<StatewiseAmount[]> {
+    return this.http.get<StatewiseAmount[]>(
+      `${environment.apiBaseUrl}admin/data/getApprovedAmountStatewise`,
     );
   }
 }
