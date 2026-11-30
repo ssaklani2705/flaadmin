@@ -215,7 +215,9 @@
       </div>
       <div class="field span-4">
         <label>Amount Recovered</label>
-        <div class="det-value">{{ formatAmount(data.amountRecovered) | dash }}</div>
+        <div class="det-value">
+          {{ formatAmount(data.amountRecovered) | dash }}
+        </div>
       </div>
       <div class="field span-4">
         <label>Extent of loss to the bank</label>
@@ -224,11 +226,15 @@
 
       <div class="field span-4">
         <label>Provision held</label>
-        <div class="det-value">{{ formatAmount(data.provisionHeld) | dash }}</div>
+        <div class="det-value">
+          {{ formatAmount(data.provisionHeld) | dash }}
+        </div>
       </div>
       <div class="field span-4">
         <label>Amount written off</label>
-        <div class="det-value">{{ formatAmount(data.amountWrittenOff) | dash }}</div>
+        <div class="det-value">
+          {{ formatAmount(data.amountWrittenOff) | dash }}
+        </div>
       </div>
       <div class="field span-4">
         <label>Whether compromise settlement done</label>
@@ -237,7 +243,15 @@
 
       <div class="field span-4">
         <label>Compromise settled amount</label>
-        <div class="det-value">{{ formatAmount(data.compromiseAmount) | dash }}</div>
+        <div class="det-value">
+          {{ formatAmount(data.compromiseAmount) | dash }}
+        </div>
+      </div>
+      <div class="field span-4">
+        <label>No of days</label>
+        <div class="det-value">
+          {{ data.noOfDays }}
+        </div>
       </div>
     </div>
 
@@ -256,19 +270,19 @@
               </tr>
             </thead>
             <tbody>
-  @for (h of history; track $index; let i = $index) {
-    <tr>
-      <td>{{ i + 1 }}</td>
-      <td>{{ h.entryDate }}</td>
-      <td>{{ h.name || 'NA' }}</td>
-      <td>{{ h.action || 'NA' }}</td>
-    </tr>
-  } @empty {
-    <tr>
-      <td colspan="4" class="no-data">No history found</td>
-    </tr>
-  }
-</tbody>
+              @for (h of history; track $index; let i = $index) {
+                <tr>
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ h.entryDate }}</td>
+                  <td>{{ h.name || "NA" }}</td>
+                  <td>{{ h.action || "NA" }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="4" class="no-data">No history found</td>
+                </tr>
+              }
+            </tbody>
           </table>
         </div>
       </div>
