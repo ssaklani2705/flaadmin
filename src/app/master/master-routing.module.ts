@@ -42,6 +42,7 @@ import { ViewGalleryGroupComponent } from './GalleryGroup/view-gallery-group/vie
 
 import { DataIndexAdminComponent } from './data-index-admin/data-index-admin/data-index-admin.component';
 import { DataIndexAdminViewComponent } from './data-index-admin/data-index-admin-view/data-index-admin-view.component';
+import { Loan3dFraudDashboardComponent } from '../Reports/loan3d-fraud-dashboard/loan3d-fraud-dashboard.component';
 
 const routes: Routes = [
   // { path: 'forgot-password', component: ForgetPasswordComponent },
@@ -177,6 +178,8 @@ const routes: Routes = [
 
   //Maillog Report
   { path: 'maillogreport', component: MaillogReportComponent },
+  { path: 'loan3dfrauddashboard', component: Loan3dFraudDashboardComponent },
+  
 
   //Access Report
   { path: 'accessreport', component: AccessReportComponent },
