@@ -130,7 +130,7 @@ export class DataIndexAdminComponent
   // Scrollbars
   scrollWidth = 0;
   private syncing = false;
-  colClasses = Array.from({ length: 17 }, (_, i) => `col-${i + 1}`);
+  colClasses = Array.from({ length: 18 }, (_, i) => `col-${i + 1}`);
 
   constructor(
     private dataprovider: DataProviderService,
