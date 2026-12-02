@@ -14,22 +14,13 @@
         type="text"
         [(ngModel)]="searchQuery"
         class="search-input"
-        placeholder="Search By Code of the entity / State / Category of Branch / Status of Perpetrator/s / Type of fraud"
+        placeholder="Search By Code of the entity / State / Category of Branch  / Type of fraud"
         (keyup.enter)="onSearch()"
       />
 
       <button type="button" (click)="onSearch()" class="icon-button">
         <i class="fa-solid fa-magnifying-glass"></i>
       </button>
-
-      <select [(ngModel)]="selectedStatus" class="status-dropdown">
-        <option value="">--All Status--</option>
-        <option value="1">Draft</option>
-        <option value="2">Approval Pending</option>
-        <option value="3">Approved</option>
-        <option value="4">Delete</option>
-      </select>
-
       <select
         [(ngModel)]="selectedBank"
         (change)="onChangeRecordsPerPage()"
@@ -39,6 +30,28 @@
         <option *ngFor="let b of bankList" [value]="b.bankId">
           {{ b.name }}
         </option>
+      </select>
+
+      <select
+        [(ngModel)]="selectedState"
+        (change)="onChangeRecordsPerPage()"
+        class="status-dropdown"
+      >
+        <option value="">--All States--</option>
+        @for (s of stateList; track s.stateId) {
+          <option [value]="s.name">{{ s.name }}</option>
+        }
+      </select>
+      <select
+        [(ngModel)]="selectedStatus"
+        class="status-dropdown"
+        (change)="onChangeRecordsPerPage()"
+      >
+        <option value="">--All Status--</option>
+        <option value="1">Draft</option>
+        <option value="2">Approval Pending</option>
+        <option value="3">Approved</option>
+        <option value="4">Delete</option>
       </select>
 
       <button
@@ -55,6 +68,10 @@
         class="go-button"
       >
         Go
+      </button>
+
+      <button type="button" (click)="onClearFilter()" class="clear-button">
+        Clear
       </button>
     </div>
   }
@@ -105,8 +122,8 @@
 
         <thead>
           <tr>
-            <th>Code of the entity</th>
             <th>Bank Name</th>
+            <th>Code of the entity</th>
             <th>State (Branch Located)</th>
             <th>Category of Branch</th>
             <th>Status of Perpetrator/s</th>
@@ -120,7 +137,7 @@
             <th>Date of classification as fraud</th>
             <th>Date on which reported to RBI</th>
             <th>How the fraud was detected?</th>
-            <th>No Of Days</th>
+            <th>No. of Days</th>
             <th>Status</th>
             <th>Actions</th>
           </tr>
@@ -129,8 +146,8 @@
         <tbody>
           @for (d of paginatedData; track d.dataId) {
             <tr class="data-row">
-              <td>{{ d.entityCode }}</td>
               <td>{{ d.bankName }}</td>
+              <td>{{ d.entityCode }}</td>
               <td>{{ d.state }}</td>
               <td>{{ d.branchCategory }}</td>
               <td>{{ d.perpetratorStatus }}</td>

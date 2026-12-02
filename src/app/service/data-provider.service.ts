@@ -19,7 +19,6 @@ export interface BranchCategoryAmount {
   totalAmount: number;
 }
 
-
 export interface StatewiseAmount {
   state: string;
   totalAmount: number;
@@ -593,11 +592,12 @@ export class DataProviderService {
     statusIndex: number,
     search: string,
     bankId: number,
+    state: string = '',
   ) {
     return this.http.get<any>(
       `${environment.apiBaseUrl}admin/data/admin-data-index`,
       {
-        params: { page, size, statusIndex, search, bankId },
+        params: { page, size, statusIndex, search, bankId, state },
       },
     );
   }
@@ -633,9 +633,9 @@ export class DataProviderService {
   }
 
   getBankUserById(userId: number) {
-  // Use the same base URL / path prefix as your other bank user calls
-  return this.http.get<any>(`${environment.apiBaseUrl}admin/${userId}`);
-}
+    // Use the same base URL / path prefix as your other bank user calls
+    return this.http.get<any>(`${environment.apiBaseUrl}admin/${userId}`);
+  }
   associationCategory() {
     return this.http.get<any[]>(
       `${environment.apiBaseUrl}admin/association/list`,
@@ -648,10 +648,13 @@ export class DataProviderService {
     );
   }
 
-
   getApprovedAmountStatewise(): Observable<StatewiseAmount[]> {
     return this.http.get<StatewiseAmount[]>(
       `${environment.apiBaseUrl}admin/data/getApprovedAmountStatewise`,
     );
+  }
+
+  stateList() {
+    return this.http.get<any[]>(`${environment.apiBaseUrl}admin/state/list`);
   }
 }

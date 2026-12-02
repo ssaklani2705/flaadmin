@@ -38,6 +38,7 @@ export class UserManagementViewComponent {
     'approvePer',
     'adminApprovePer',
     'viewPer',
+    'exportExcel',
   ];
   permissionGroups: { name: string; modules: string[] }[] = [];
   transactionhistory: any[] = []; // ✅ initialized to avoid undefined error
@@ -140,6 +141,7 @@ export class UserManagementViewComponent {
           approvePer: mod.approvePer === 'Y',
           adminApprovePer: mod.adminApprovePer === 'Y',
           viewPer: mod.viewPer === 'Y',
+          exportExcel: mod.exportExcel === 'Y',
         };
       });
 

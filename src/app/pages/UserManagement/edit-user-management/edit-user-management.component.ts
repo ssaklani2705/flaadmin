@@ -62,6 +62,13 @@ export class EditUserManagementComponent {
   userId!: number;
   user: any = {};
   permissions: { [moduleName: string]: any } = {};
+  private mainActions: string[] = [
+    'addPer',
+    'editPer',
+    'deletePer',
+    'approvePer',
+    'adminApprovePer',
+  ];
   permissionActions: string[] = [
     'addPer',
     'editPer',
@@ -69,6 +76,7 @@ export class EditUserManagementComponent {
     'approvePer',
     'adminApprovePer',
     'viewPer',
+    'exportExcel',
   ];
   permissionGroups: { name: string; modules: string[] }[] = [];
   selectAllRows: { [groupName: string]: { [action: string]: boolean } } = {};
@@ -123,8 +131,10 @@ export class EditUserManagementComponent {
     date.setHours(0, 0, 0, 0);
     return date >= today;
   };
-
+  isSubmitting = false;
   onSubmit() {
+    if (this.isSubmitting) return;
+    this.isSubmitting = true;
     // Name validation
     if (!this.user.name || !/^[a-zA-Z\s]+$/.test(this.user.name.trim())) {
       alert('Please enter a valid Name.');
@@ -216,6 +226,7 @@ export class EditUserManagementComponent {
 
     this.dataprovider.saveUserManagementDetailsDetail(userRequest).subscribe({
       next: (res: any) => {
+        this.isSubmitting = false;
         if (res.success) {
           alert(res.data);
           this.backToIndexPage();
@@ -224,6 +235,7 @@ export class EditUserManagementComponent {
         }
       },
       error: (err) => {
+        this.isSubmitting = false;
         console.error('API Error:', err);
         // alert("Something went wrong while updating the user.");
         const backendMessage =
@@ -238,17 +250,19 @@ export class EditUserManagementComponent {
   }
 
   private buildModulePermissions() {
-    return this.originalModules.map((mod: any) => ({
-      moduleId: mod.moduleId,
-      addPer: this.permissions[mod.name.trim()].addPer ? 'Y' : 'N',
-      editPer: this.permissions[mod.name.trim()].editPer ? 'Y' : 'N',
-      deletePer: this.permissions[mod.name.trim()].deletePer ? 'Y' : 'N',
-      approvePer: this.permissions[mod.name.trim()].approvePer ? 'Y' : 'N',
-      adminApprovePer: this.permissions[mod.name.trim()].adminApprovePer
-        ? 'Y'
-        : 'N',
-      viewPer: this.permissions[mod.name.trim()].viewPer ? 'Y' : 'N',
-    }));
+    return this.originalModules.map((mod: any) => {
+      const p = this.permissions[mod.name.trim()];
+      return {
+        moduleId: mod.moduleId,
+        addPer: p.addPer ? 'Y' : 'N',
+        editPer: p.editPer ? 'Y' : 'N',
+        deletePer: p.deletePer ? 'Y' : 'N',
+        approvePer: p.approvePer ? 'Y' : 'N',
+        adminApprovePer: p.adminApprovePer ? 'Y' : 'N',
+        viewPer: p.viewPer ? 'Y' : 'N',
+        exportExcel: p.exportExcel ? 'Y' : 'N',
+      };
+    });
   }
 
   getUserDetails() {
@@ -340,6 +354,7 @@ export class EditUserManagementComponent {
         approvePer: mod.approvePer === 'Y',
         adminApprovePer: mod.adminApprovePer === 'Y',
         viewPer: mod.viewPer === 'Y',
+        exportExcel: mod.exportExcel === 'Y',
       };
     });
     return perms;
@@ -358,6 +373,36 @@ export class EditUserManagementComponent {
     });
   }
 
+  // toggleGroupSelectAll(groupName: string, action: string): void {
+  //   const isChecked = this.selectAllRows[groupName][action];
+  //   const group = this.permissionGroups.find((g) => g.name === groupName);
+  //   if (!group) return;
+
+  //   group.modules.forEach((mod) => {
+  //     if (!this.permissions[mod]) return;
+
+  //     if (action === 'viewPer') {
+  //       // ✅ For View Only, just set viewPer directly
+  //       this.permissions[mod].viewPer = isChecked;
+  //     } else {
+  //       // Set the clicked main action for all modules
+  //       this.permissions[mod][action] = isChecked;
+
+  //       // ✅ Update viewPer based on ANY main permission
+  //       const anyMainChecked = this.permissionActions
+  //         .filter((a) => a !== 'viewPer')
+  //         .some((a) => this.permissions[mod][a]);
+  //       this.permissions[mod].viewPer = anyMainChecked;
+  //     }
+  //   });
+
+  //   // ✅ Update Select All for viewPer column
+  //   const allViewChecked = group.modules.every(
+  //     (mod) => this.permissions[mod]?.viewPer,
+  //   );
+  //   this.selectAllRows[groupName]['viewPer'] = allViewChecked;
+  // }
+
   toggleGroupSelectAll(groupName: string, action: string): void {
     const isChecked = this.selectAllRows[groupName][action];
     const group = this.permissionGroups.find((g) => g.name === groupName);
@@ -366,55 +411,73 @@ export class EditUserManagementComponent {
     group.modules.forEach((mod) => {
       if (!this.permissions[mod]) return;
 
-      if (action === 'viewPer') {
-        // ✅ For View Only, just set viewPer directly
-        this.permissions[mod].viewPer = isChecked;
-      } else {
-        // Set the clicked main action for all modules
-        this.permissions[mod][action] = isChecked;
+      this.permissions[mod][action] = isChecked;
 
-        // ✅ Update viewPer based on ANY main permission
-        const anyMainChecked = this.permissionActions
-          .filter((a) => a !== 'viewPer')
-          .some((a) => this.permissions[mod][a]);
-        this.permissions[mod].viewPer = anyMainChecked;
+      // only main actions affect View Only
+      if (this.mainActions.includes(action)) {
+        this.permissions[mod].viewPer = this.mainActions.some(
+          (a) => this.permissions[mod][a],
+        );
       }
     });
 
-    // ✅ Update Select All for viewPer column
-    const allViewChecked = group.modules.every(
-      (mod) => this.permissions[mod]?.viewPer,
-    );
-    this.selectAllRows[groupName]['viewPer'] = allViewChecked;
+    // keep every column's "Select All" in sync
+    this.permissionActions.forEach((a) => {
+      this.selectAllRows[groupName][a] = group.modules.every(
+        (mod) => this.permissions[mod]?.[a],
+      );
+    });
   }
+
+  // updateSelectAll(groupName: string, action: string): void {
+  //   const group = this.permissionGroups.find((g) => g.name === groupName);
+  //   if (!group) return;
+
+  //   // Update the "Select All" checkbox for this column
+  //   const allChecked = group.modules.every(
+  //     (mod) => this.permissions[mod]?.[action],
+  //   );
+  //   this.selectAllRows[groupName][action] = allChecked;
+
+  //   // ✅ Update View Only for each module based on ANY main permission
+  //   group.modules.forEach((mod) => {
+  //     if (this.permissions[mod]) {
+  //       const anyMainChecked = this.permissionActions
+  //         .filter((a) => a !== 'viewPer')
+  //         .some((a) => this.permissions[mod][a]);
+  //       this.permissions[mod].viewPer = anyMainChecked;
+  //     }
+  //   });
+
+  //   // ✅ Update "Select All" for View Only column
+  //   const allViewChecked = group.modules.every(
+  //     (mod) => this.permissions[mod]?.viewPer,
+  //   );
+  //   this.selectAllRows[groupName]['viewPer'] = allViewChecked;
+  // }
 
   updateSelectAll(groupName: string, action: string): void {
     const group = this.permissionGroups.find((g) => g.name === groupName);
     if (!group) return;
 
-    // Update the "Select All" checkbox for this column
-    const allChecked = group.modules.every(
-      (mod) => this.permissions[mod]?.[action],
-    );
-    this.selectAllRows[groupName][action] = allChecked;
+    // only main actions affect View Only
+    if (this.mainActions.includes(action)) {
+      group.modules.forEach((mod) => {
+        if (this.permissions[mod]) {
+          this.permissions[mod].viewPer = this.mainActions.some(
+            (a) => this.permissions[mod][a],
+          );
+        }
+      });
+    }
 
-    // ✅ Update View Only for each module based on ANY main permission
-    group.modules.forEach((mod) => {
-      if (this.permissions[mod]) {
-        const anyMainChecked = this.permissionActions
-          .filter((a) => a !== 'viewPer')
-          .some((a) => this.permissions[mod][a]);
-        this.permissions[mod].viewPer = anyMainChecked;
-      }
+    // keep every column's "Select All" in sync
+    this.permissionActions.forEach((a) => {
+      this.selectAllRows[groupName][a] = group.modules.every(
+        (mod) => this.permissions[mod]?.[a],
+      );
     });
-
-    // ✅ Update "Select All" for View Only column
-    const allViewChecked = group.modules.every(
-      (mod) => this.permissions[mod]?.viewPer,
-    );
-    this.selectAllRows[groupName]['viewPer'] = allViewChecked;
   }
-
   getStatusLabel(status: number | string): string {
     switch (+status) {
       case 1:

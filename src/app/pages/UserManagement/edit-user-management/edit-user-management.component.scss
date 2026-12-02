@@ -1,6 +1,6 @@
 view-user-container {
   padding: 24px;
-  font-family: 'Segoe UI', sans-serif;
+  font-family: "Segoe UI", sans-serif;
   color: #333;
 }
 
@@ -74,7 +74,7 @@ view-user-container {
 }
 
 .icon-red {
-  color: red; 
+  color: red;
 }
 .admin-permission-text {
   color: black;
@@ -109,13 +109,6 @@ td mat-checkbox {
   font-size: 12px;
 }
 
-.form-actions {
-  margin-top: 20px;
-  display: flex;
-  gap: 15px;
-  justify-content: center; /* Center horizontally */
-}
-
 .section-label {
   font-weight: bold;
   margin-top: 10px;
@@ -146,4 +139,95 @@ td mat-checkbox {
 .user-info {
   display: flex;
   gap: 20px;
+}
+
+.readonly-field {
+  /* grey fill */
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    background-color: #f2f2f2;
+  }
+
+  /* grey border */
+  ::ng-deep .mdc-notched-outline__leading,
+  ::ng-deep .mdc-notched-outline__notch,
+  ::ng-deep .mdc-notched-outline__trailing {
+    border-color: #d0d0d0 !important;
+  }
+
+  /* grey text and label */
+  ::ng-deep input.mat-mdc-input-element,
+  ::ng-deep .mat-mdc-floating-label {
+    color: #8a8a8a !important;
+    -webkit-text-fill-color: #8a8a8a; /* Safari/Chrome keep text from going dark */
+  }
+
+  /* show the "not allowed" cursor */
+  ::ng-deep input.mat-mdc-input-element {
+    cursor: not-allowed;
+  }
+}
+
+.readonly-field {
+  /* grey fill */
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    background-color: #f2f2f2;
+  }
+
+  /* grey border */
+  ::ng-deep .mdc-notched-outline__leading,
+  ::ng-deep .mdc-notched-outline__notch,
+  ::ng-deep .mdc-notched-outline__trailing {
+    border-color: #d0d0d0 !important;
+  }
+
+  /* grey text and label */
+  ::ng-deep input.mat-mdc-input-element,
+  ::ng-deep .mat-mdc-floating-label {
+    color: #8a8a8a !important;
+    -webkit-text-fill-color: #8a8a8a;
+  }
+
+  /* show the "not allowed" cursor */
+  ::ng-deep input.mat-mdc-input-element {
+    cursor: not-allowed;
+  }
+} /* <-- .readonly-field ends here */
+
+/* Form Actions (same as the add page) */
+.form-actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+}
+
+.form-actions button {
+  background-color: #00aaff;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.form-actions button:hover:not([disabled]) {
+  background-color: #0077cc;
+}
+
+.form-actions button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+  margin: -10px 0 10px 5px;
+}
+.permissions-table td:not(:first-child),
+.permissions-table th:not(:first-child) {
+  text-align: left;
+  padding-left: 24px;
 }

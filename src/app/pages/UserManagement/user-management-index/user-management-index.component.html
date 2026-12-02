@@ -29,7 +29,11 @@
     <button type="button" (click)="onSearch()" class="icon-button">🔍</button>
 
     <!-- Status Dropdown -->
-    <select [(ngModel)]="selectedStatus" class="status-dropdown">
+    <select
+      [(ngModel)]="selectedStatus"
+      class="status-dropdown"
+      (change)="onChangeRecordsPerPage()"
+    >
       <option value="">--All Status--</option>
       <option value="1">Active</option>
       <option value="2">Inactive</option>
@@ -39,6 +43,9 @@
     <!-- Go Button -->
     <button type="button" (click)="onChangeRecordsPerPage()" class="go-button">
       Go
+    </button>
+    <button type="button" (click)="onReset()" class="reset-button">
+      Reset
     </button>
   </div>
 </mat-card>

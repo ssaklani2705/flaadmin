@@ -390,3 +390,38 @@ $dp-muted: #9aa5b1;
     background: #f06b7a;
   }
 }
+
+.reset-button {
+  background-color: #dc3545;
+  color: #fff;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.reset-button:hover {
+  background-color: #bb2d3b;
+  border-color: #bb2d3b;
+}
+
+.clear-button {
+  background-color: #dc3545;
+  color: #fff;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  height: 44px;
+  font-weight: 700;
+  font-size: 16px;
+  width: 90px;
+}
+
+.clear-button:hover {
+  background-color: #bb2d3b;
+  border-color: #bb2d3b;
+}

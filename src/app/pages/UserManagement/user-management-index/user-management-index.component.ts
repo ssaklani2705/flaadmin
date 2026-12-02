@@ -301,4 +301,11 @@ export class UserManagementIndexComponent implements OnInit, OnDestroy {
   addUser() {
     this.router.navigate(['/addUserManagement']);
   }
+
+  onReset(): void {
+    this.searchQuery = '';
+    this.selectedStatus = '';
+    this.currentPage = 1;
+    this.onChangeRecordsPerPage();
+  }
 }

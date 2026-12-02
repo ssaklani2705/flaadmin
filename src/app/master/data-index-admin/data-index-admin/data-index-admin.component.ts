@@ -64,6 +64,11 @@ interface BankItem {
   name: string;
 }
 
+interface StateItem {
+  stateId: number;
+  name: string;
+}
+
 /** Set to false once the backend API is ready */
 const USE_MOCK = false;
 
@@ -95,6 +100,7 @@ export class DataIndexAdminComponent
   private routerSub?: Subscription;
 
   bankList: BankItem[] = [];
+  stateList: StateItem[] = [];
   selectedBank = '';
   bankId = 0;
 
@@ -142,6 +148,7 @@ export class DataIndexAdminComponent
   ngOnInit() {
     this.loadBanks();
     this.loadState();
+    this.loadStates();
 
     if (isPlatformBrowser(this.platformId)) {
       this.userId = sessionStorage.getItem('userId');
@@ -195,6 +202,8 @@ export class DataIndexAdminComponent
         this.currentPage = +s.currentPage || 1;
         this.statusIndex = +s.statusIndex || 0;
         this.search = s.search || '';
+        this.stateName = s.stateName || '';
+        this.selectedState = this.stateName;
       } catch {
         /* ignore corrupted state */
       }
@@ -217,6 +226,7 @@ export class DataIndexAdminComponent
         statusIndex: this.statusIndex,
         search: this.search,
         bankId: this.bankId,
+        stateName: this.stateName,
       }),
     );
   }
@@ -238,6 +248,7 @@ export class DataIndexAdminComponent
         this.statusIndex,
         this.search,
         this.bankId,
+        this.stateName,
       )
       .subscribe({
         next: (response) => {
@@ -255,34 +266,6 @@ export class DataIndexAdminComponent
         },
         error: (error) => console.error('Error fetching data details:', error),
       });
-  }
-
-  private loadMock() {
-    const base = {
-      entityCode: '997',
-      bankName: 'State Bank of India',
-      state: 'Maharashtra',
-      branchCategory: 'Metro',
-      perpetratorStatus: 'Known',
-      accountType: 'Society/non-profit organisations (including NGOs)',
-      industrySector: 'Extraction of crude petroleum and natural gas',
-      areaOfOperation: 'Digital Payments-AEPS/Other Aadhar Related Frauds',
-      fraudType:
-        'Collateral (Fake title deeds, spurious gold and/or its appraisal, FDRs, Bank Guarantees, Multiple mortgages)',
-      totalAmount: 10000,
-      dateOfOccurrence: '2026-11-20',
-      dateOfDetection: '2026-11-20',
-      dateOfClassification: '2026-11-20',
-      dateReportedToRbi: '2026-11-20',
-      howDetected: 'Intimation/notice from Law Enforcement Agencies',
-    };
-    this.dataList = [
-      { dataId: 1, status: 1, ...base },
-      { dataId: 2, status: 2, ...base },
-      { dataId: 3, status: 3, ...base },
-    ];
-    this.apiResponseData = { totalElements: this.dataList.length };
-    this.updateScrollWidth();
   }
 
   get paginatedData(): FraudData[] {
@@ -340,6 +323,7 @@ export class DataIndexAdminComponent
     this.statusIndex = this.selectedStatus === '' ? 0 : +this.selectedStatus;
     this.currentPage = 1;
     this.page = 0;
+    this.stateName = this.selectedState;
     this.getAdminDataIndexList();
   }
 
@@ -402,6 +386,15 @@ export class DataIndexAdminComponent
     this.dataprovider.getAllBank().subscribe({
       next: (res: any) => {
         this.bankList = Array.isArray(res) ? res : (res?.data ?? []);
+      },
+      error: (err) => console.error('Error fetching bank list:', err),
+    });
+  }
+
+  private loadStates() {
+    this.dataprovider.stateList().subscribe({
+      next: (res: any) => {
+        this.stateList = Array.isArray(res) ? res : (res?.data ?? []);
       },
       error: (err) => console.error('Error fetching bank list:', err),
     });
@@ -629,4 +622,20 @@ export class DataIndexAdminComponent
     const n = Number(String(value).replace(/,/g, ''));
     return isNaN(n) ? '' : n;
   }
+
+  onClearFilter(): void {
+    this.searchQuery = '';
+    this.search = '';
+    this.selectedBank = '';
+    this.bankId = 0;
+    this.selectedStatus = '';
+    this.statusIndex = 0;
+    this.currentPage = 1;
+    this.page = 0;
+    this.selectedState = '';
+    this.stateName = '';
+    this.getAdminDataIndexList();
+  }
+  selectedState = '';
+  stateName = '';
 }

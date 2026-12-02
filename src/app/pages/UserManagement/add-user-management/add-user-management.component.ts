@@ -71,6 +71,7 @@ export class AddUserManagementComponent {
     'Approve',
     'Admin Approval',
     'View Only',
+    'Export Excel',
   ];
 
   permissions: any = {};
@@ -290,6 +291,7 @@ export class AddUserManagementComponent {
             approvePer: modulePermissions['Approve'] ? 'Y' : 'N',
             adminApprovePer: modulePermissions['Admin Approval'] ? 'Y' : 'N',
             viewPer: modulePermissions['View Only'] ? 'Y' : 'N',
+            exportExcel: modulePermissions['Export Excel'] ? 'Y' : 'N',
           };
         }),
     );
