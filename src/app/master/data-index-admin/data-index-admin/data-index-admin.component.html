@@ -53,15 +53,16 @@
         <option value="3">Approved</option>
         <option value="4">Delete</option>
       </select>
-
-      <button
-        type="button"
-        class="go-button"
-        (click)="exportToExcel()"
-        [disabled]="exporting"
-      >
-        {{ exporting ? "Exporting..." : "Export Excel" }}
-      </button>
+      @if (exportExcel === "Y") {
+        <button
+          type="button"
+          class="go-button"
+          (click)="exportToExcel()"
+          [disabled]="exporting"
+        >
+          {{ exporting ? "Exporting..." : "Export Excel" }}
+        </button>
+      }
       <button
         type="button"
         (click)="onChangeRecordsPerPage()"

@@ -67,6 +67,7 @@ export class UserManagementIndexComponent implements OnInit, OnDestroy {
   viewPer = 'N';
   approvePer = 'N';
   adminApprovePer = 'N';
+  exportExcel = 'Y';
   createdBy: any;
   moduleName = '';
   showHeaderBar = true;

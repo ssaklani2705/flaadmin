@@ -132,6 +132,7 @@ export class DataIndexAdminComponent
   editPer = 'N';
   deletePer = 'N';
   viewPer = 'N';
+  exportExcel = 'N';
 
   // Scrollbars
   scrollWidth = 0;
@@ -161,6 +162,7 @@ export class DataIndexAdminComponent
         this.editPer = parsed.editPer ?? 'N';
         this.deletePer = parsed.deletePer ?? 'N';
         this.viewPer = parsed.viewPer ?? 'N';
+        this.exportExcel = parsed.exportExcel ?? 'N';
       }
 
       // Destroy the saved state when navigating to another module
