@@ -30,7 +30,8 @@ export class UserManagementViewComponent {
   page = 0;
   size = 0;
   user: any = {};
-  permissions: { [moduleName: string]: any } = {};
+  // permissions: { [moduleName: number]: any } = {};
+  permissions: { [moduleId: number]: any } = {};
   permissionActions: string[] = [
     'addPer',
     'editPer',
@@ -40,7 +41,14 @@ export class UserManagementViewComponent {
     'viewPer',
     'exportExcel',
   ];
-  permissionGroups: { name: string; modules: string[] }[] = [];
+  // permissionGroups: { name: string; modules: string[] }[] = [];
+  permissionGroups: {
+  name: string;
+  modules: {
+    moduleId: number;
+    name: string;
+  }[];
+}[] = [];
   transactionhistory: any[] = []; // ✅ initialized to avoid undefined error
 
   common = new Common();
@@ -63,90 +71,176 @@ export class UserManagementViewComponent {
     this.getUserDetails();
   }
 
-  getUserDetails() {
-    this.dataprovider.getUserManagementDetailsById(this.userId).subscribe({
-      next: (response) => {
-        console.log(response);
-        this.user = {
-          name: response.firstName,
-          expiryDate: response.expiryDate,
-          telephone: response.telephone || 'NA',
-          email: response.email,
-          mobile: response.mobileNo,
-          status: response.status,
-          processPermission: response.pcbName || 'NA',
-          isAdmin: response.isAdmin === 'Y',
-          permission: response.permission,
-        };
+  // getUserDetails() {
+  //   this.dataprovider.getUserManagementDetailsById(this.userId).subscribe({
+  //     next: (response) => {
+  //       console.log(response);
+  //       this.user = {
+  //         name: response.firstName,
+  //         expiryDate: response.expiryDate,
+  //         telephone: response.telephone || 'NA',
+  //         email: response.email,
+  //         mobile: response.mobileNo,
+  //         status: response.status,
+  //         processPermission: response.pcbName || 'NA',
+  //         isAdmin: response.isAdmin === 'Y',
+  //         permission: response.permission,
+  //       };
 
-        // ✅ Assign and sort transaction history (latest first)
-        this.transactionhistory = (response.transactionhistory || []).sort(
-          (a: any, b: any) => {
-            const dateA = this.parseEntryDate(a.entryDate);
-            const dateB = this.parseEntryDate(b.entryDate);
-            return dateB.getTime() - dateA.getTime();
-          },
-        );
+  //       // ✅ Assign and sort transaction history (latest first)
+  //       this.transactionhistory = (response.transactionhistory || []).sort(
+  //         (a: any, b: any) => {
+  //           const dateA = this.parseEntryDate(a.entryDate);
+  //           const dateB = this.parseEntryDate(b.entryDate);
+  //           return dateB.getTime() - dateA.getTime();
+  //         },
+  //       );
 
-        // Filter out modules where viewPer is null
-        const filteredModules = response.module.filter(
-          (mod: any) => mod.viewPer !== null,
-        );
+  //       // Filter out modules where viewPer is null
+  //       const filteredModules = response.module.filter(
+  //         (mod: any) => mod.viewPer !== null,
+  //       );
 
-        // Map permissions only for filtered modules
-        this.permissions = this.mapPermissions(filteredModules);
+  //       // Map permissions only for filtered modules
+  //       this.permissions = this.mapPermissions(filteredModules);
 
-        // Grouping by 'type'
-        const groupMap: {
-          [type: number]: { name: string; modules: string[] };
-        } = {
-          1: { name: 'Masters', modules: [] },
-          2: { name: 'Activity', modules: [] },
-          3: { name: 'Reports', modules: [] },
-          4: { name: 'Reports - 1', modules: [] },
-          5: { name: 'Marketing', modules: [] },
-          6: { name: 'CAPA Marketing', modules: [] },
-        };
+  //       // Grouping by 'type'
+  //       const groupMap: {
+  //         [type: number]: { name: string; modules: string[] };
+  //       } = {
+  //         1: { name: 'Masters', modules: [] },
+  //         2: { name: 'Activity', modules: [] },
+  //         3: { name: 'Reports', modules: [] },
+  //         4: { name: 'Reports - 1', modules: [] },
+  //         5: { name: 'Marketing', modules: [] },
+  //         6: { name: 'CAPA Marketing', modules: [] },
+  //       };
 
-        filteredModules.forEach((mod: any) => {
-          const type = mod.type;
-          const name = mod.name.trim();
-          if (groupMap[type]) {
-            groupMap[type].modules.push(name);
-          }
-        });
+  //       filteredModules.forEach((mod: any) => {
+  //         const type = mod.type;
+  //         const name = mod.name.trim();
+  //         if (groupMap[type]) {
+  //           groupMap[type].modules.push(name);
+  //         }
+  //       });
 
-        // Final sorted, filtered group array
-        this.permissionGroups = Object.keys(groupMap)
-          .sort((a, b) => +a - +b)
-          .map((key) => groupMap[+key])
-          .filter((group) => group.modules.length > 0);
-      },
-      error: (err) => {
-        console.error('Failed to fetch user details', err);
-      },
-    });
-  }
+  //       // Final sorted, filtered group array
+  //       this.permissionGroups = Object.keys(groupMap)
+  //         .sort((a, b) => +a - +b)
+  //         .map((key) => groupMap[+key])
+  //         .filter((group) => group.modules.length > 0);
+  //     },
+  //     error: (err) => {
+  //       console.error('Failed to fetch user details', err);
+  //     },
+  //   });
+  // }
 
-  mapPermissions(modules: any[]): { [moduleName: string]: any } {
-    const perms: { [moduleName: string]: any } = {};
+  getUserDetails(): void {
+  this.dataprovider.getUserManagementDetailsById(this.userId).subscribe({
+    next: (response: any) => {
+      console.log('User Details:', response);
 
-    modules
-      .filter((mod) => mod.viewPer !== null)
-      .forEach((mod) => {
-        perms[mod.name.trim()] = {
-          addPer: mod.addPer === 'Y',
-          editPer: mod.editPer === 'Y',
-          deletePer: mod.deletePer === 'Y',
-          approvePer: mod.approvePer === 'Y',
-          adminApprovePer: mod.adminApprovePer === 'Y',
-          viewPer: mod.viewPer === 'Y',
-          exportExcel: mod.exportExcel === 'Y',
-        };
+      this.user = {
+        name: response.firstName,
+        expiryDate: response.expiryDate,
+        telephone: response.telephone || 'NA',
+        email: response.email,
+        mobile: response.mobileNo,
+        status: response.status,
+        processPermission: response.pcbName || 'NA',
+        isAdmin: response.isAdmin === 'Y',
+        permission: response.permission,
+      };
+
+      // Transaction history
+      this.transactionhistory = (response.transactionhistory || []).sort(
+        (a: any, b: any) =>
+          this.parseEntryDate(b.entryDate).getTime() -
+          this.parseEntryDate(a.entryDate).getTime()
+      );
+
+      // Do not filter modules based on viewPer.
+      // Dashboard has type 0 and must also be included.
+      const modules = response.module || [];
+
+      // Map permissions using moduleId (not module name)
+      this.permissions = this.mapPermissions(modules);
+
+      const groupMap: {
+        [type: number]: { name: string; modules: any[] };
+      } = {
+        0: { name: 'Dashboard', modules: [] },
+        1: { name: 'Masters', modules: [] },
+        2: { name: 'Activity', modules: [] },
+        3: { name: 'Reports', modules: [] },
+        4: { name: 'Reports - 1', modules: [] },
+        5: { name: 'Marketing', modules: [] },
+        6: { name: 'CAPA Marketing', modules: [] },
+      };
+
+      modules.forEach((mod: any) => {
+        const type = Number(mod.type);
+
+        if (groupMap[type]) {
+          groupMap[type].modules.push({
+            moduleId: mod.moduleId,
+            name: mod.name.trim(),
+          });
+        }
       });
 
-    return perms;
-  }
+      this.permissionGroups = Object.keys(groupMap)
+        .sort((a, b) => Number(a) - Number(b))
+        .map((key) => groupMap[Number(key)])
+        .filter((group) => group.modules.length > 0);
+
+      console.log('Permission Groups:', this.permissionGroups);
+      console.log('Permissions:', this.permissions);
+    },
+    error: (err) => {
+      console.error('Failed to fetch user details', err);
+    },
+  });
+}
+
+mapPermissions(modules: any[]): { [moduleId: number]: any } {
+  const perms: { [moduleId: number]: any } = {};
+
+  modules.forEach((mod: any) => {
+    perms[mod.moduleId] = {
+      addPer: mod.addPer === 'Y',
+      editPer: mod.editPer === 'Y',
+      deletePer: mod.deletePer === 'Y',
+      approvePer: mod.approvePer === 'Y',
+      adminApprovePer: mod.adminApprovePer === 'Y',
+      viewPer: mod.viewPer === 'Y',
+      exportExcel: mod.exportExcel === 'Y',
+    };
+  });
+
+  return perms;
+}
+
+  // mapPermissions(modules: any[]): { [moduleName: string]: any } {
+  //   const perms: { [moduleName: string]: any } = {};
+
+  //   modules
+  //     .filter((mod) => mod.viewPer !== null)
+  //     .forEach((mod) => {
+  //       perms[mod.name.trim()] = {
+  //         addPer: mod.addPer === 'Y',
+  //         editPer: mod.editPer === 'Y',
+  //         deletePer: mod.deletePer === 'Y',
+  //         approvePer: mod.approvePer === 'Y',
+  //         adminApprovePer: mod.adminApprovePer === 'Y',
+  //         viewPer: mod.viewPer === 'Y',
+  //         exportExcel: mod.exportExcel === 'Y',
+  //       };
+  //     });
+
+  //   return perms;
+  // }
 
   getStatusLabel(status: number | string): string {
     switch (+status) {

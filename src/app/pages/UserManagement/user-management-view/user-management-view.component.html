@@ -45,7 +45,7 @@
     </div>
   </div>
 
-  <div class="permissions-section" *ngIf="user.permission !== 'Y'">
+  <!-- <div class="permissions-section" *ngIf="user.permission !== 'Y'">
     <h3 class="section-title">RIGHTS AND PERMISSIONS</h3>
 
     <table class="permissions-table">
@@ -132,7 +132,84 @@
         </ng-container>
       </tbody>
     </table>
-  </div>
+  </div> -->
+
+<div class="permissions-section" *ngIf="user.permission !== 'Y'">
+  <h3 class="section-title">RIGHTS AND PERMISSIONS</h3>
+
+  <table class="permissions-table">
+    <thead>
+      <tr>
+        <th>Module Name</th>
+        <th>Add</th>
+        <th>Edit</th>
+        <th>Delete</th>
+        <th>Approve</th>
+        <th>Admin Approval</th>
+        <th>View Only</th>
+        <th>Export Excel</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <ng-container *ngFor="let group of permissionGroups">
+
+        <tr class="group-row">
+          <td colspan="8" class="group-title">
+            {{ group.name }}
+          </td>
+        </tr>
+
+        <tr *ngFor="let mod of group.modules">
+          <td>{{ mod.name }}</td>
+
+          <td>
+            <mat-icon [ngClass]="permissions[mod.moduleId]?.addPer ? 'font-green' : 'font-red'">
+              {{ permissions[mod.moduleId]?.addPer ? 'check' : 'close' }}
+            </mat-icon>
+          </td>
+
+          <td>
+            <mat-icon [ngClass]="permissions[mod.moduleId]?.editPer ? 'font-green' : 'font-red'">
+              {{ permissions[mod.moduleId]?.editPer ? 'check' : 'close' }}
+            </mat-icon>
+          </td>
+
+          <td>
+            <mat-icon [ngClass]="permissions[mod.moduleId]?.deletePer ? 'font-green' : 'font-red'">
+              {{ permissions[mod.moduleId]?.deletePer ? 'check' : 'close' }}
+            </mat-icon>
+          </td>
+
+          <td>
+            <mat-icon [ngClass]="permissions[mod.moduleId]?.approvePer ? 'font-green' : 'font-red'">
+              {{ permissions[mod.moduleId]?.approvePer ? 'check' : 'close' }}
+            </mat-icon>
+          </td>
+
+          <td>
+            <mat-icon [ngClass]="permissions[mod.moduleId]?.adminApprovePer ? 'font-green' : 'font-red'">
+              {{ permissions[mod.moduleId]?.adminApprovePer ? 'check' : 'close' }}
+            </mat-icon>
+          </td>
+
+          <td>
+            <mat-icon [ngClass]="permissions[mod.moduleId]?.viewPer ? 'font-green' : 'font-red'">
+              {{ permissions[mod.moduleId]?.viewPer ? 'check' : 'close' }}
+            </mat-icon>
+          </td>
+
+          <td>
+            <mat-icon [ngClass]="permissions[mod.moduleId]?.exportExcel ? 'font-green' : 'font-red'">
+              {{ permissions[mod.moduleId]?.exportExcel ? 'check' : 'close' }}
+            </mat-icon>
+          </td>
+        </tr>
+
+      </ng-container>
+    </tbody>
+  </table>
+</div>
 
   <div class="action-history-section">
     <h3 class="section-title action-title">ACTION HISTORY</h3>

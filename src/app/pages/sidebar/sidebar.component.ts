@@ -110,7 +110,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
   private getInitialMenu(): MenuItem[] {
     return [
       {
-        moduleId: -1,
+        moduleId: 14,
         label: 'Dashboard',
         icon: 'fa fa-home',
         route: '/dashboard',
