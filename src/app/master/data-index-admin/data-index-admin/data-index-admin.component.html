@@ -14,7 +14,7 @@
         type="text"
         [(ngModel)]="searchQuery"
         class="search-input"
-        placeholder="Search By Code of the entity / State / Category of Branch  / Type of fraud"
+        placeholder="Search By Code of the entity / State / Type of fraud"
         (keyup.enter)="onSearch()"
       />
 
@@ -51,8 +51,21 @@
         <option value="1">Draft</option>
         <option value="2">Approval Pending</option>
         <option value="3">Approved</option>
-        <option value="4">Delete</option>
+        <!-- <option value="4">Delete</option> -->
       </select>
+
+       <select
+        [(ngModel)]="selectedBranch"
+        class="status-dropdown"
+        (ngModelChange)="onChangeRecordsPerPage()"
+      >
+        <option value="">--All Category of Branches--</option>
+        <option value="Metro">Metro</option>
+        <option value="Urban">Urban</option>
+        <option value="Semi Urban">Semi Urban</option>
+        <option value="Rural">Rural</option>
+      </select>
+      
       @if (exportExcel === "Y") {
         <button
           type="button"

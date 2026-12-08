@@ -593,11 +593,12 @@ export class DataProviderService {
     search: string,
     bankId: number,
     state: string = '',
+    selectedBranch: string,
   ) {
     return this.http.get<any>(
       `${environment.apiBaseUrl}admin/data/admin-data-index`,
       {
-        params: { page, size, statusIndex, search, bankId, state },
+        params: { page, size, statusIndex, search, bankId, state,selectedBranch },
       },
     );
   }
@@ -655,6 +656,6 @@ export class DataProviderService {
   }
 
   stateList() {
-    return this.http.get<any[]>(`${environment.apiBaseUrl}admin/state/list`);
+    return this.http.get<any[]>(`${environment.apiBaseUrl}state/list`);
   }
 }

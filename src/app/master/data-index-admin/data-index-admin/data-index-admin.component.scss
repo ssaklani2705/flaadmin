@@ -1,3 +1,7 @@
+/* ===== Frozen column widths (keep in sync with .col-17 / .col-18) ===== */
+$status-width: 200px;
+$actions-width: 160px;
+
 .page-container {
   padding: 20px;
   font-family: Arial, Helvetica, sans-serif;
@@ -52,6 +56,7 @@
 .add-button,
 .icon-button,
 .go-button,
+.clear-button,
 .imp_excel {
   height: 44px;
   background-color: #1e90ff;
@@ -66,9 +71,17 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 }
 .imp_excel {
   background-color: #2cc5cf;
+}
+.clear-button {
+  background-color: #6c757d;
 }
 
 /* ===== Summary + pagination ===== */
@@ -150,7 +163,7 @@
 
 /* ===== Table ===== */
 .custom-table {
-  width: 3440px; /* = sum of column widths below */
+  width: 3340px; /* = sum of column widths below */
   border-collapse: separate;
   border-spacing: 0;
   table-layout: fixed;
@@ -194,7 +207,7 @@
   thead th:nth-last-child(2),
   tbody tr.data-row td:nth-last-child(2) {
     position: sticky;
-    right: 140px; /* width of Actions column */
+    right: $actions-width; /* width of Actions column */
     z-index: 2;
   }
 
@@ -204,7 +217,6 @@
     position: sticky;
     right: 0;
     z-index: 2;
-    // width: 100px;
   }
 
   tbody tr.data-row td:nth-last-child(2),
@@ -213,7 +225,7 @@
   }
 }
 
-/* Column widths (total = 3440px) */
+/* Column widths (total = 3340px) */
 .col-1 {
   width: 120px;
 }
@@ -263,10 +275,10 @@
   width: 140px;
 }
 .col-17 {
-  width: 140px;
+  width: $status-width; /* Status – increased from 140px */
 }
 .col-18 {
-  width: 160px;
+  width: $actions-width; /* Actions */
 }
 
 /* ===== Status badges ===== */
@@ -275,7 +287,7 @@
 .approved_ic,
 .deleted_ic {
   display: inline-block;
-  padding: 5px 4px;
+  padding: 5px 10px;
   border-radius: 4px;
   font-size: 14px;
   color: #fff;

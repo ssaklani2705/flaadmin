@@ -39,7 +39,7 @@
       <mat-card-title class="section-title action-title"
         >BANK USERS</mat-card-title
       >
-      <button
+      <button  *ngIf="addPer === 'Y'"
         mat-raised-button
         color="primary"
         class="btn-add-user"
@@ -86,7 +86,7 @@
                 <mat-icon>edit</mat-icon>
               </button> -->
               <button
-                mat-icon-button
+                mat-icon-button *ngIf="deletePer === 'Y'"
                 color="warn"
                 title="Delete"
                 (click)="onDeleteBankUser(u.bankUserId)"

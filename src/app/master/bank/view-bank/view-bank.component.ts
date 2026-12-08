@@ -39,10 +39,19 @@ export class ViewBankComponent {
   page = 0;
   size = 0;
   bank: any = {};
-  transactionhistory: any[] = []; // ✅ initialized to avoid undefined error
+  transactionhistory: any[] = []; //initialized to avoid undefined error
   common = new Common();
   bankUsers: any[] = [];
   userColumns = ['name', 'email', 'contactNo', 'status', 'actions'];
+
+  addPer = 'N';
+  editPer = 'N';
+  deletePer = 'N';
+  viewPer = 'N';
+  approvePer = 'N';
+  adminApprovePer = 'N';
+  moduleName = '';
+  showHeaderBar = true;
 
   constructor(
     private route: ActivatedRoute,
@@ -54,6 +63,17 @@ export class ViewBankComponent {
   ngOnInit(): void {
     this.userId = sessionStorage.getItem('userId');
     this.bankId = +this.route.snapshot.paramMap.get('bankId')!;
+     const storedModules = sessionStorage.getItem('selectedModuleDetail');
+      if (storedModules) {
+        const parsed = JSON.parse(storedModules);
+        this.moduleName = parsed.name ?? '';
+        this.addPer = parsed.addPer ?? 'N';
+        this.editPer = parsed.editPer ?? 'N';
+        this.deletePer = parsed.deletePer ?? 'N';
+        this.viewPer = parsed.viewPer ?? 'N';
+        this.approvePer = parsed.approvePer ?? 'N';
+        this.adminApprovePer = parsed.adminApprovePer ?? 'N';
+      }
     const queryParams = this.route.snapshot.queryParamMap;
     this.currentPage = Number(queryParams.get('currentPage')) || 1;
     this.searchText = queryParams.get('searchText') || '';

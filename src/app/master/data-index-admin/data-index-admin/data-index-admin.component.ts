@@ -72,6 +72,8 @@ interface StateItem {
 /** Set to false once the backend API is ready */
 const USE_MOCK = false;
 
+
+
 @Component({
   selector: 'app-data-index-admin',
   imports: [CommonModule, FormsModule],
@@ -103,6 +105,7 @@ export class DataIndexAdminComponent
   stateList: StateItem[] = [];
   selectedBank = '';
   bankId = 0;
+  selectedBranch = '';
 
   @ViewChild('topScroll') topScroll!: ElementRef<HTMLDivElement>;
   @ViewChild('mainScroll') mainScroll!: ElementRef<HTMLDivElement>;
@@ -251,6 +254,7 @@ export class DataIndexAdminComponent
         this.search,
         this.bankId,
         this.stateName,
+        this.selectedBranch
       )
       .subscribe({
         next: (response) => {
@@ -426,6 +430,8 @@ export class DataIndexAdminComponent
         this.statusIndex,
         this.search,
         this.bankId,
+        this.stateName,
+        this.selectedBranch
       )
       .subscribe({
         next: async (response) => {
@@ -636,6 +642,7 @@ export class DataIndexAdminComponent
     this.page = 0;
     this.selectedState = '';
     this.stateName = '';
+     this.selectedBranch = '';
     this.getAdminDataIndexList();
   }
   selectedState = '';
