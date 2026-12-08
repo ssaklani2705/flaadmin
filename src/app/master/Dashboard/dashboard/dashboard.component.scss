@@ -79,3 +79,7 @@
 .draft_bg         { background-color: #6c757d; }
 .pen_app_bg       { background-color: #ffc107; }
 .approved_bg      { background-color: #198754; }
+
+.dashboard-stat.no-access {
+  pointer-events: none;
+}

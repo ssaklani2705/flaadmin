@@ -1,0 +1,25 @@
+<div class="welcome-page">
+  <section class="hero">
+    <p class="greeting">
+      {{ greeting }}<span *ngIf="userName">, {{ userName }}</span>
+    </p>
+    <h1>Welcome to FLA Admin</h1>
+    <p class="subtitle">Manage users, permissions and master data in one place.</p>
+    <!-- <p class="date">{{ today | date: "EEEE, dd MMMM yyyy" }}</p> -->
+  </section>
+
+  <!-- <h2 class="section-title">Quick Links</h2> -->
+
+  <!-- <div class="card-grid">
+    <a class="card" *ngFor="let link of quickLinks" [routerLink]="link.route">
+      <span class="card-icon">
+        <mat-icon>{{ link.icon }}</mat-icon>
+      </span>
+      <span class="card-text">
+        <strong>{{ link.title }}</strong>
+        <span>{{ link.description }}</span>
+      </span>
+      <mat-icon class="arrow">arrow_forward</mat-icon>
+    </a>
+  </div> -->
+</div>

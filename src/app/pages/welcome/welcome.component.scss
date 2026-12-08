@@ -1,0 +1,95 @@
+.welcome-page {
+  padding: 24px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #1a335a 0%, #16a085 100%);
+  color: #fff;
+  border-radius: 10px;
+  padding: 40px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+
+  h1 {
+    margin: 8px 0;
+    font-size: 34px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .greeting {
+    font-size: 18px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    opacity: 0.9;
+  }
+
+  .date {
+    margin-top: 20px;
+    font-size: 14px;
+    opacity: 0.8;
+  }
+}
+
+.section-title {
+  margin: 32px 0 16px;
+  color: #1a335a;
+  font-size: 20px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  border-left: 4px solid #1abc9c;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  color: #333;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+  }
+}
+
+.card-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e6f7f3;
+  color: #16a085;
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+
+  span {
+    font-size: 13px;
+    color: #666;
+  }
+}
+
+.arrow {
+  color: #007bff;
+}

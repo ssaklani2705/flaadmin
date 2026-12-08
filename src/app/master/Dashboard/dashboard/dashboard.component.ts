@@ -5,6 +5,7 @@ import { CounterDirective } from '../../../classes/counter.directive';
 import { DataProviderService } from '../../../service/data-provider.service';
 
 import { Router } from '@angular/router';
+import { PermissionService } from '../../../service/permission.service';
 interface StatCard {
   label: string;
   value: number;
@@ -58,15 +59,22 @@ export class DashboardComponent implements OnInit {
     },
   ];
 
-  constructor(
-    private dataProvider: DataProviderService,
-    private router: Router,
-    @Inject(PLATFORM_ID) private platformId: Object,
-  ) {}
+constructor(
+  private dataProvider: DataProviderService,
+  private router: Router,
+  private permissionService: PermissionService,
+  @Inject(PLATFORM_ID) private platformId: Object,
+) {}
 
-  ngOnInit(): void {
-    this.getDashboardStatusCount();
+canOpenData = false;
+ngOnInit(): void {
+  if (isPlatformBrowser(this.platformId)) {
+    // Same module IDs as the data-index route
+    this.canOpenData = this.permissionService.hasAccess([2, 12]);
   }
+  this.getDashboardStatusCount();
+}
+
 
   getDashboardStatusCount(): void {
     const bankId = Number(sessionStorage.getItem('bankId')) || 0;
@@ -100,19 +108,19 @@ export class DashboardComponent implements OnInit {
     });
   }
 
-  openData(stat: StatCard): void {
-    if (isPlatformBrowser(this.platformId)) {
-      sessionStorage.setItem(
-        this.FILTER_KEY,
-        JSON.stringify({
-          currentPage: 1,
-          size: 5,
-          statusIndex: stat.status,
-          search: '',
-          bankId: 0,
-        }),
-      );
-    }
-    this.router.navigate([stat.link]);
-  }
+ openData(stat: StatCard): void {
+  if (!this.canOpenData) return;
+
+  sessionStorage.setItem(
+    this.FILTER_KEY,
+    JSON.stringify({
+      currentPage: 1,
+      size: 5,
+      statusIndex: stat.status,
+      search: '',
+      bankId: 0,
+    }),
+  );
+  this.router.navigate([stat.link]);
+}
 }

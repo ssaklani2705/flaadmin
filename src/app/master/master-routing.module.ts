@@ -43,6 +43,8 @@ import { ViewGalleryGroupComponent } from './GalleryGroup/view-gallery-group/vie
 import { DataIndexAdminComponent } from './data-index-admin/data-index-admin/data-index-admin.component';
 import { DataIndexAdminViewComponent } from './data-index-admin/data-index-admin-view/data-index-admin-view.component';
 import { Loan3dFraudDashboardComponent } from '../Reports/loan3d-fraud-dashboard/loan3d-fraud-dashboard.component';
+import { WelcomeComponent } from '../pages/welcome/welcome.component';
+import { moduleGuard } from '../service/module.guard';
 
 const routes: Routes = [
   // { path: 'forgot-password', component: ForgetPasswordComponent },
@@ -60,21 +62,39 @@ const routes: Routes = [
   },
 
   //User Management
-  { path: 'userManagement', component: UserManagementIndexComponent },
-  { path: 'addUserManagement', component: AddUserManagementComponent },
+  {
+    path: 'userManagement',
+    component: UserManagementIndexComponent,
+    canActivate: [moduleGuard],
+    data: { moduleIds: [9] },
+  },
+  {
+    path: 'addUserManagement',
+    component: AddUserManagementComponent,
+    canActivate: [moduleGuard],
+    data: { moduleIds: [9], action: 'addPer' },
+  },
   {
     path: 'viewUserManagement/:userId',
     component: UserManagementViewComponent,
-    data: { renderMode: 'csr' },
+    canActivate: [moduleGuard],
+    data: { renderMode: 'csr', moduleIds: [9] },
   },
   {
     path: 'editUserManagement/:userId',
     component: EditUserManagementComponent,
-    data: { renderMode: 'csr' },
+    canActivate: [moduleGuard],
+    data: { renderMode: 'csr', moduleIds: [9], action: 'editPer' },
   },
 
   //Dashboard
-  { path: 'dashboard', component: DashboardComponent },
+  {
+    path: 'dashboard',
+    component: DashboardComponent,
+    canActivate: [moduleGuard],
+    data: { moduleIds: [14] },
+  },
+  { path: 'welcome', component: WelcomeComponent },
 
   // Bank User
   {
@@ -92,18 +112,30 @@ const routes: Routes = [
   // { path: 'dashboard', component: DashboardComponent },
 
   // Bank
-  { path: 'bank', component: BankIndexComponent },
+  {
+    path: 'bank',
+    component: BankIndexComponent,
+    canActivate: [moduleGuard],
+    data: { moduleIds: [1] },
+  },
   {
     path: 'view-bank/:bankId',
     component: ViewBankComponent,
-    data: { renderMode: 'csr' }, // Force client-side rendering
+    canActivate: [moduleGuard],
+    data: { renderMode: 'csr', moduleIds: [1] },
   },
   {
     path: 'edit-bank/:bankId',
     component: EditBankComponent,
-    data: { renderMode: 'csr' }, // Force client-side rendering
+    canActivate: [moduleGuard],
+    data: { renderMode: 'csr', moduleIds: [1], action: 'editPer' },
   },
-  { path: 'add-bank', component: AddBankComponent },
+  {
+    path: 'add-bank',
+    component: AddBankComponent,
+    canActivate: [moduleGuard],
+    data: { moduleIds: [1], action: 'addPer' },
+  },
 
   //Gallery
   { path: 'gallery', component: GalleryIndexComponent },
@@ -177,19 +209,35 @@ const routes: Routes = [
   },
 
   //Maillog Report
-  { path: 'maillogreport', component: MaillogReportComponent },
+  {
+    path: 'maillogreport',
+    component: MaillogReportComponent,
+    canActivate: [moduleGuard],
+    data: { moduleIds: [7] },
+  },
   { path: 'loan3dfrauddashboard', component: Loan3dFraudDashboardComponent },
   
 
   //Access Report
-  { path: 'accessreport', component: AccessReportComponent },
+  {
+    path: 'accessreport',
+    component: AccessReportComponent,
+    canActivate: [moduleGuard],
+    data: { moduleIds: [8] },
+  },
 
-  { path: 'data-index', component: DataIndexAdminComponent },
+  {
+    path: 'data-index',
+    component: DataIndexAdminComponent,
+    canActivate: [moduleGuard],
+    data: { moduleIds: [2, 12] },
+  },
 
   {
     path: 'view-data-index/:dataId',
     component: DataIndexAdminViewComponent,
-    data: { renderMode: 'csr' },
+    canActivate: [moduleGuard],
+    data: { renderMode: 'csr', moduleIds: [2, 12] },
   },
 ];
 

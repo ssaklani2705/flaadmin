@@ -5,7 +5,9 @@
         <a
           class="dashboard-stat dashboard-stat-v2"
           [ngClass]="stat.bgClass"
-          style="cursor: pointer"
+          [class.no-access]="!canOpenData"
+          [style.cursor]="canOpenData ? 'pointer' : 'default'"
+          [attr.aria-disabled]="!canOpenData"
           (click)="openData(stat)"
         >
           <div class="visual">

@@ -101,8 +101,9 @@ export class LoginComponent implements OnInit {
           sessionStorage.removeItem('bankTypes');
           sessionStorage.removeItem('banks');
           sessionStorage.removeItem('selectedModuleDetail');
-          // this.router.navigate(['/IBAESG']);
-          this.router.navigate(['/dashboard']);
+          
+          // this.router.navigate(['/dashboard']);
+          this.router.navigate(['/welcome']);
         } else {
           this.errorMessage = res.message || 'Invalid login credentials';
         }
