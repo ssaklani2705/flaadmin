@@ -582,7 +582,7 @@ export class DataProviderService {
 
   getDataById(dataId: number) {
     return this.http.get<any>(
-      `${environment.apiBaseUrl}admin/data/getDataById/${dataId}`,
+      `${environment.apiBaseUrl}admin/data/get-admin-data/${dataId}`,
     );
   }
 
@@ -598,7 +598,15 @@ export class DataProviderService {
     return this.http.get<any>(
       `${environment.apiBaseUrl}admin/data/admin-data-index`,
       {
-        params: { page, size, statusIndex, search, bankId, state,selectedBranch },
+        params: {
+          page,
+          size,
+          statusIndex,
+          search,
+          bankId,
+          state,
+          selectedBranch,
+        },
       },
     );
   }

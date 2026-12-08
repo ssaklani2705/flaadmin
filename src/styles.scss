@@ -122,7 +122,7 @@ table {
 table th,
 table td {
   padding: 10px 12px;
-  text-align: center;
+  text-align: left;
   border-bottom: 1px solid #ddd;
 }
 
@@ -407,7 +407,7 @@ $dp-muted: #9aa5b1;
   border-color: #bb2d3b;
 }
 
-.clear-button {
+.clear-button-1 {
   background-color: #dc3545;
   color: #fff;
   color: white;

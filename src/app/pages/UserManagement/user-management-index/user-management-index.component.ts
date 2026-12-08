@@ -304,9 +304,21 @@ export class UserManagementIndexComponent implements OnInit, OnDestroy {
   }
 
   onReset(): void {
+    // UI fields
     this.searchQuery = '';
     this.selectedStatus = '';
+
+    // Values sent to the API
+    this.search = '';
+    this.statusIndex = 0;
     this.currentPage = 1;
-    this.onChangeRecordsPerPage();
+    this.page = 0;
+    this.size = this.DEFAULT_SIZE;
+    this.recordsPerPage = this.DEFAULT_SIZE;
+
+    // Remove saved filters from sessionStorage
+    this.clearState();
+
+    this.getUserDetails();
   }
 }

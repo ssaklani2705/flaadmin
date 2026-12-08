@@ -24,7 +24,7 @@ const USE_MOCK = false;
 export class DataIndexAdminViewComponent implements OnInit {
   dataId!: number;
   data: any = null;
-  history: any[] = [];
+
   loading = true;
 
   // Status: 1 = Draft, 2 = Pending for Approval, 3 = Approved
@@ -61,7 +61,6 @@ export class DataIndexAdminViewComponent implements OnInit {
           this.data = null; // shows "Record not found."
         } else {
           this.data = res.data;
-          this.history = res.history ?? res.history ?? [];
         }
         this.loading = false;
       },
@@ -122,23 +121,7 @@ export class DataIndexAdminViewComponent implements OnInit {
       compromiseDone: 'No',
       compromiseAmount: 0,
     };
-    this.history = [
-      {
-        actionDate: '2026-11-21T18:00:00',
-        userName: 'Kaushal Vyas',
-        action: 'Data saved as draft',
-      },
-      {
-        actionDate: '2026-11-21T18:00:00',
-        userName: 'Kaushal Vyas',
-        action: 'Data submitted',
-      },
-      {
-        actionDate: '2026-11-21T18:00:00',
-        userName: 'Amit Thakur',
-        action: 'Data approved',
-      },
-    ];
+
     this.loading = false;
   }
 
@@ -147,8 +130,8 @@ export class DataIndexAdminViewComponent implements OnInit {
   }
 
   formatAmount(value: any): string {
-  if (value === null || value === undefined || value === '') return '';
-  const n = Number(String(value).replace(/,/g, ''));
-  return isNaN(n) ? String(value) : n.toLocaleString('en-IN');
-}
+    if (value === null || value === undefined || value === '') return '';
+    const n = Number(String(value).replace(/,/g, ''));
+    return isNaN(n) ? String(value) : n.toLocaleString('en-IN');
+  }
 }

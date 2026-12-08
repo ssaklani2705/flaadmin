@@ -337,4 +337,18 @@ export class BankIndexComponent implements OnInit, OnDestroy {
     this.page = 0;
     this.getBankDetails();
   }
+
+  onReset(): void {
+    this.searchQuery = '';
+    this.selectedAssociation = '';
+    this.search = '';
+    this.associationId = 0;
+    this.currentPage = 1;
+    this.page = 0;
+    if (isPlatformBrowser(this.platformId)) {
+      sessionStorage.removeItem(this.STATE_KEY);
+    }
+
+    this.getBankDetails();
+  }
 }

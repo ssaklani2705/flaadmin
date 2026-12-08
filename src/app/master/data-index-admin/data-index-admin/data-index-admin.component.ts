@@ -72,8 +72,6 @@ interface StateItem {
 /** Set to false once the backend API is ready */
 const USE_MOCK = false;
 
-
-
 @Component({
   selector: 'app-data-index-admin',
   imports: [CommonModule, FormsModule],
@@ -254,7 +252,7 @@ export class DataIndexAdminComponent
         this.search,
         this.bankId,
         this.stateName,
-        this.selectedBranch
+        this.selectedBranch,
       )
       .subscribe({
         next: (response) => {
@@ -431,7 +429,7 @@ export class DataIndexAdminComponent
         this.search,
         this.bankId,
         this.stateName,
-        this.selectedBranch
+        this.selectedBranch,
       )
       .subscribe({
         next: async (response) => {
@@ -503,7 +501,7 @@ export class DataIndexAdminComponent
               'Amount written off': d.amountWrittenOff,
               'Whether compromise settlement done': d.compromiseDone ?? '',
               'Compromise settled amount': d.compromiseAmount,
-              'No Of Days': d.noOfDays,
+              'No. of Days': d.noOfDays,
               Status: this.statusText(d.status),
             }));
 
@@ -548,7 +546,7 @@ export class DataIndexAdminComponent
               { wch: 18 }, // Amount written off
               { wch: 33 }, // Compromise done
               { wch: 27 }, // Compromise amount
-              { wch: 10 }, // no of days
+              { wch: 10 }, // No. of Days
               { wch: 10 }, // status
             ];
 
@@ -572,10 +570,10 @@ export class DataIndexAdminComponent
             }
 
             const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, 'Fraud Data');
+            XLSX.utils.book_append_sheet(wb, ws, 'Data');
 
             const stamp = new Date().toISOString().slice(0, 10);
-            XLSX.writeFile(wb, `fraud-data-${stamp}.xlsx`);
+            XLSX.writeFile(wb, `Data-${stamp}.xlsx`);
           } catch (e) {
             console.error('Excel export failed:', e);
             alert('Export failed. Please try again.');
@@ -642,7 +640,7 @@ export class DataIndexAdminComponent
     this.page = 0;
     this.selectedState = '';
     this.stateName = '';
-     this.selectedBranch = '';
+    this.selectedBranch = '';
     this.getAdminDataIndexList();
   }
   selectedState = '';

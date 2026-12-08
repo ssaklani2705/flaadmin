@@ -14,7 +14,7 @@
         type="text"
         [(ngModel)]="searchQuery"
         class="search-input"
-        placeholder="Search By Code of the entity / State / Type of fraud"
+        placeholder="Search By Code of the entity / Type of fraud"
         (keyup.enter)="onSearch()"
       />
 
@@ -54,7 +54,7 @@
         <!-- <option value="4">Delete</option> -->
       </select>
 
-       <select
+      <select
         [(ngModel)]="selectedBranch"
         class="status-dropdown"
         (ngModelChange)="onChangeRecordsPerPage()"
@@ -65,17 +65,17 @@
         <option value="Semi Urban">Semi Urban</option>
         <option value="Rural">Rural</option>
       </select>
-      
-      @if (exportExcel === "Y") {
-        <button
-          type="button"
-          class="go-button"
-          (click)="exportToExcel()"
-          [disabled]="exporting"
-        >
-          {{ exporting ? "Exporting..." : "Export Excel" }}
-        </button>
-      }
+
+      <!-- @if (exportExcel === "Y") { -->
+      <button
+        type="button"
+        class="go-button"
+        (click)="exportToExcel()"
+        [disabled]="exporting"
+      >
+        {{ exporting ? "Exporting..." : "Export Excel" }}
+      </button>
+      <!-- } -->
       <button
         type="button"
         (click)="onChangeRecordsPerPage()"
@@ -83,13 +83,11 @@
       >
         Go
       </button>
-
-      <button type="button" (click)="onClearFilter()" class="clear-button">
+      <button type="button" (click)="onClearFilter()" class="clear-button-1">
         Clear
       </button>
     </div>
   }
-
   <div class="summary-pagination-row">
     <div class="record-summary">{{ recordSummary }}</div>
 
